@@ -93,3 +93,10 @@ h1, h2, h3, .h-display { font-weight: var(--fw-head); letter-spacing: 0; }
 
 /* « 01 / 04 » keeps its order in Arabic */
 [dir="rtl"] .sp__count { direction: ltr; text-align: right; }
+
+/* Product page: words first on the light half, the picture on an olive half. */
+.product[data-layout="reverse"] .product__media { background: var(--c-accent); padding: clamp(1rem, .5rem + 2vw, 2.5rem); }
+.product[data-layout="reverse"] .product__main { background: var(--c-bg); }
+.product[data-layout="reverse"] .product__thumb { background: var(--c-bg); }
+.product[data-layout="reverse"] .product__thumb:hover, .product[data-layout="reverse"] .product__thumb[aria-current="true"] { border-color: var(--c-bg); }
+.product__title { font-size: calc(clamp(2rem, 1.5rem + 2vw, 3.25rem) * var(--head-scale)); }
