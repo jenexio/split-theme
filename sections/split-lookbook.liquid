@@ -1,0 +1,67 @@
+{%- comment -%}
+  A lookbook: a few products told one by one, picture and words side by side, the sides changing
+  at every row. Each row shows the picture whole, a big number, the name, a short description,
+  the price and a link. As the page scrolls the picture slides in from its side (CSS
+  scroll-driven animation where the browser has it; otherwise it simply stands).
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign source = s.collection | default: collections['all']
+  assign products = source.products
+  if s.pick == 'sale'
+    assign products = products | where: 'compare_at_price'
+  elsif s.pick == 'more'
+    assign products = products | reverse
+  endif
+  assign products = products | where: 'featured_image' | slice: 0, s.limit
+  assign title = s.title
+  if title == blank
+    assign title = 'split.lookbook' | t
+  endif
+-%}
+{%- if products.size > 0 or request.design_mode -%}
+<section class="sl" data-scheme="{{ s.scheme }}">
+  <div class="page-width">
+    <h2 class="sl__heading">{{ title }}</h2>
+    {%- for product in products -%}
+      <article class="sl__row">
+        <a class="sl__pic" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+          <img src="{{ product.featured_image | image_url }}" alt="" loading="lazy">
+        </a>
+        <div class="sl__words">
+          <span class="sl__no">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+          <h3 class="sl__name"><a href="{{ product.url }}">{{ product.title }}</a></h3>
+          {%- assign d = product.description | strip_html | truncatewords: 26 -%}
+          {%- if d != blank -%}<p class="sl__text">{{ d }}</p>{%- endif -%}
+          {% render 'price', product: product %}
+          <a class="sl__link" href="{{ product.url }}">{{ 'product.view' | t }}{% render 'icon', name: 'arrow-right', size: 16 %}</a>
+        </div>
+      </article>
+    {%- endfor -%}
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.split_lookbook.name",
+  "class": "section-sl",
+  "jx_category": "products",
+  "settings": [
+    { "type": "text", "id": "title", "label": "t:general.title" },
+    { "type": "collection", "id": "collection", "label": "t:sections.featured.collection" },
+    {
+      "type": "select", "id": "pick", "label": "t:sections.featured.pick", "default": "new",
+      "options": [
+        { "value": "new", "label": "t:sections.featured.pick_new" },
+        { "value": "sale", "label": "t:sections.featured.pick_sale" },
+        { "value": "more", "label": "t:sections.featured.pick_more" }
+      ]
+    },
+    { "type": "range", "id": "limit", "label": "t:sections.featured.limit", "min": 1, "max": 6, "step": 1, "default": 3 },
+    { "type": "select", "id": "scheme", "label": "t:general.scheme", "default": "base",
+      "options": [{ "value": "base", "label": "t:general.scheme_base" }, { "value": "surface", "label": "t:general.scheme_surface" }] }
+  ],
+  "presets": [{ "name": "t:sections.split_lookbook.name" }]
+}
+{% endschema %}
