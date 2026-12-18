@@ -1,10 +1,10 @@
 <h1 align="center">Split</h1>
 
-<p align="center"><em>Bone white and deep olive, cut in two: words rise on one half while the picture comes down on the other, and a lookbook alternates sides. For furniture, fashion, design objects and concept stores.</em></p>
+<p align="center"><em>Bone white and deep olive, cut in two: words rise on one half while the picture comes down on the other, and a lookbook steps down the page in two columns. For furniture, fashion, design objects and concept stores.</em></p>
 
 <p align="center">
-  <a href="https://github.com/jenexio/split-theme/releases/latest/download/split-theme-1.2.0.zip"><img alt="Download" src="https://img.shields.io/badge/download-split--theme--1.2.0.zip-2f3a26?style=flat-square"></a>
-  <img alt="Version" src="https://img.shields.io/badge/version-1.2.0-1d1e1a?style=flat-square">
+  <a href="https://github.com/jenexio/split-theme/releases/latest/download/split-theme-1.2.1.zip"><img alt="Download" src="https://img.shields.io/badge/download-split--theme--1.2.1.zip-2f3a26?style=flat-square"></a>
+  <img alt="Version" src="https://img.shields.io/badge/version-1.2.1-1d1e1a?style=flat-square">
   <img alt="Languages" src="https://img.shields.io/badge/languages-FR%20%C2%B7%20EN%20%C2%B7%20AR-1d1e1a?style=flat-square">
   <img alt="Licence" src="https://img.shields.io/badge/licence-MIT-1d1e1a?style=flat-square">
 </p>
@@ -35,7 +35,7 @@ In this order; each one can be moved, hidden or removed in « Personnaliser »:
 | Section | What it does |
 |---|---|
 | **Split screen** | Words rise on one half while the picture comes down on the other. |
-| **Lookbook** | Large rows that alternate sides, with outlined numbers and a slow drift as you scroll. |
+| **Lookbook** | A two-column spread, the second column set lower, with outlined numbers and pictures that rise into place as you scroll. |
 | **Products** | A grid or a row of products from a category, the newest or the ones on sale. |
 | **Reviews** | Customer reviews (Marketing → Testimonials); hidden while there are none. |
 | **Newsletter** | E-mail sign-up, checked in the browser and on the server. |
@@ -53,7 +53,7 @@ The slider takes the store's slides (Marketing → Slides). When there are fewer
 
 ## Install
 
-1. Download [`split-theme-1.2.0.zip`](https://github.com/jenexio/split-theme/releases/latest/download/split-theme-1.2.0.zip).
+1. Download [`split-theme-1.2.1.zip`](https://github.com/jenexio/split-theme/releases/latest/download/split-theme-1.2.1.zip).
 2. In Jenexio: **Online store → Themes → Add a theme → Import a zip**.
 3. Open **Personnaliser** to set the colours, fonts and sections, then **Publish**.
 
@@ -74,6 +74,10 @@ templates/   which sections each page shows
 Edit them in Jenexio's code editor, or here, then zip these folders and import the zip again.
 
 ## Changes
+
+**1.2.1**
+
+- The lookbook is now a two-column spread with the second column stepped down, instead of rows changing sides.
 
 **1.2.0**
 

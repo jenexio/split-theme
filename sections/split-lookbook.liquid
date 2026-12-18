@@ -1,8 +1,8 @@
 {%- comment -%}
-  A lookbook: a few products told one by one, picture and words side by side, the sides changing
-  at every row. Each row shows the picture whole, a big number, the name, a short description,
-  the price and a link. As the page scrolls the picture slides in from its side (CSS
-  scroll-driven animation where the browser has it; otherwise it simply stands).
+  A lookbook: products laid out like a magazine spread, two columns, the second column set lower
+  so the pieces step down the page. Each piece shows the picture whole, a big outlined number,
+  the name, a short description, the price and a link. As the page scrolls the picture rises
+  into place (CSS scroll-driven animation where the browser has it; otherwise it simply stands).
 {%- endcomment -%}
 {%- liquid
   assign s = section.settings
@@ -23,6 +23,7 @@
 <section class="sl" data-scheme="{{ s.scheme }}">
   <div class="page-width">
     <h2 class="sl__heading">{{ title }}</h2>
+    <div class="sl__grid">
     {%- for product in products -%}
       <article class="sl__row">
         <a class="sl__pic" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
@@ -38,6 +39,7 @@
         </div>
       </article>
     {%- endfor -%}
+    </div>
   </div>
 </section>
 {%- endif -%}
@@ -58,7 +60,7 @@
         { "value": "more", "label": "t:sections.featured.pick_more" }
       ]
     },
-    { "type": "range", "id": "limit", "label": "t:sections.featured.limit", "min": 1, "max": 6, "step": 1, "default": 3 },
+    { "type": "range", "id": "limit", "label": "t:sections.featured.limit", "min": 1, "max": 6, "step": 1, "default": 4 },
     { "type": "select", "id": "scheme", "label": "t:general.scheme", "default": "base",
       "options": [{ "value": "base", "label": "t:general.scheme_base" }, { "value": "surface", "label": "t:general.scheme_surface" }] }
   ],
